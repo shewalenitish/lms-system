@@ -42,31 +42,36 @@ const handleSubmit = async (e) => {
     }
   
     try {
-      setLoading(true);
-  
-      const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
-        {
-          fullName: form.fullName,
-          email: form.email,
-          password: form.password
-        }
-      );
-  
-      setSuccess(
-        res.data.message || "Registration successful. Please verify your email."
-      );
-      setForm({
-        fullName: "",
-        email: "",
-        password: "",
-        confirmPassword: ""
-      });
-    } catch (err) {
-      setError(err.response?.data?.message || "Registration failed");
-    } finally {
-      setLoading(false);
-    }
+        setLoading(true);
+      
+        const API = import.meta.env.VITE_API_URL;
+        console.log("API:", API);
+      
+        const res = await axios.post(
+          `${API}/api/auth/register`,
+          {
+            fullName: form.fullName,
+            email: form.email,
+            password: form.password
+          }
+        );
+      
+        setSuccess(
+          res.data.message || "Registration successful. Please verify your email."
+        );
+      
+        setForm({
+          fullName: "",
+          email: "",
+          password: "",
+          confirmPassword: ""
+        });
+      } catch (err) {
+        console.error(err);
+        setError(err.response?.data?.message || "Registration failed");
+      } finally {
+        setLoading(false);
+      }      
   };
   
   
